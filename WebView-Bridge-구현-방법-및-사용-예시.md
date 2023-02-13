@@ -53,6 +53,7 @@ RN에서 웹뷰로 보낼 메세지 타입입니다. RN에서 전달할 이벤�
 
 ## Bridge 사용 예시
 위에서 언급한 구현 방식을 사용하기 편하도록 래핑한 구현체가 있습니다.
+더 자세한 사용 방법은 [해당 문서](https://github.com/dnd-side-project/dnd-8th-7-frontend-app/wiki/WebView-Bridge-%EC%82%AC%EC%9A%A9%EB%B0%A9%EB%B2%95)를 참조해주세요.
 
 ### Web에서 사용
 
