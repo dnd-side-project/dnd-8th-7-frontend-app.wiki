@@ -37,12 +37,70 @@ RN에서 웹뷰로 보낼 메세지 타입입니다. RN에서 전달할 이벤�
 
 * `type` : 현재는 `콜백함수 실행` 타입만 존재합니다. 이 경우 `data`의 타입은 아래와 같습니다.
    
+    ```ts
+    {
+      type: 실행할_액션,
+      eventKey?: 웹뷰에서_이전에_받은_키,
+      data: {
+        callbackKey: 콜백함수_이름,
+        parameters: 객체
+      }
+    }
+    ```
+  * `callbackKey` 는 함수의 이름입니다. RN에 `onClose`, `onItemClick` 등 이미 정의된 콜백 함수가 있습니다. 
 
 
 
-
-## Bridge 사용 방법
+## Bridge 사용 예시
 위에서 언급한 구현 방식을 사용하기 편하도록 래핑한 구현체가 있습니다.
 
+### Web에서 사용
 
+기능 
+* 리스트 바텀 시트 open/close
+
+```ts
+  const [open, close] = useRNListBottomSheet('REST')
+
+  const handleOpenBottomSheet = () => {
+    open(
+      {
+        title: '휴식',
+        items: [
+          { key: 'edit', title: '수정하기' },
+          { key: 'delete', title: '삭제하기' },
+          {
+            key: 'saveBlock',
+            title: '블럭 저장하기',
+          },
+          { key: 'delay', title: '다른 날로 미루기' },
+        ],
+      },
+      {
+        onItemClick: (key: string) => {
+          setText((arr) => [...arr, '아이템 클릭' + key])
+        },
+        onClose: () => {
+          setText((arr) => [...arr, '모달 닫힘'])
+        },
+      },
+    )
+  }
+
+  const handleCloseBottomSheet = () => {
+    close()
+  }
+```
+
+
+### React Native -> WebView
+웹뷰와 통신이 필요한 경우 `import WebView from '@/components/WebView'` 컴포넌트를 사용할 수 있습니다.
+이 WebView 컴포넌트에 WebView에서 실행할 액션과 이 액션의 미리 정의된 이벤트 콜백 함수가 정의되어 있습니다.
+
+```ts
+<WebView
+  source={{uri: 'http://localhost:3000/webview-test'}}
+  automaticallyAdjustContentInsets={false}
+/>
+```
 
