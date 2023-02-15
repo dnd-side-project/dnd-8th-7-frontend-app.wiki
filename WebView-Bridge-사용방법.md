@@ -88,7 +88,9 @@ import webBridge from '@/utils/react-native-webview-bridge'
 |`onClose()`|바텀 시트가 닫혔을 경우 실행|
 
 
-### 전체 예시
+<details>
+<summary><h3>전체 예시<h3></summary>
+
 ```ts
 import webBridge from '@/utils/react-native-webview-bridge'
 import useRNListBottomSheet from '@/utils/react-native-webview-bridge/bottom-sheet/useRNBottomSheet'
@@ -147,6 +149,8 @@ export default function WebViewTestPage() {
   )
 }
 ```
+</details>
+
 
 
 # React Native에서
