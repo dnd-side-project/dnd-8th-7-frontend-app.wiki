@@ -6,7 +6,7 @@ RN과 통신할 때 이 객체의 메소드를 사용합니다.
 
 ## RN의 액션 실행하기
 
-### 1. RN의 `Bottom Sheet` 사용하기 (`useRNListBottomSheet`)
+### 1. RN의 `List Bottom Sheet` 사용하기 (`useRNListBottomSheet`)
 
 ```ts
 import useRNListBottomSheet from '@/utils/react-native-webview-bridge/bottom-sheet/useRNBottomSheet'
@@ -54,42 +54,8 @@ const [open, close] = useRNListBottomSheet(bottomeSheetUniqueKey)
 이 함수를 사용하여 바텀 시트를 닫을 수 있고, RN 내에서 유저의 동작으로도 닫을 수 있습니다.
 
 
-
-## RN의 콜백 메세지 받기
-### 초기 세팅
-
-```ts
-import webBridge from '@/utils/react-native-webview-bridge'
-```
-`webBridge`를 `import` 합니다.
-
-```ts
-  useEffect(() => {
-    webBridge.init()
-    return () => {
-      webBridge.unmount()
-    }
-  }, [])
-```
-
-|name|desc|
-|---|---|
-|`init`|RN의 메세지를 받을 수 있도록 이벤트 리스너를 등록|
-|`unmount`|등록한 이벤트 리스너 제거|
-
-### 콜백 함수 정의
-`useRNListBottomSheet`로 리턴된 `open()` 함수의 두 번째 파라미터로 콜백 함수를 정의합니다.
-
-> 정의된 콜백 함수 목록
-
-|name|desc|
-|---|---|
-|`onItemClick(key:string)`|리스트 바텀 시트의 엘리먼트가 클릭되었을 경우 실행. `key`는 `items`의 `key`|
-|`onClose()`|바텀 시트가 닫혔을 경우 실행|
-
-
 <details>
-<summary><h3>전체 예시<h3></summary>
+<summary><h4>전체 예시<h4></summary>
 
 ```ts
 import webBridge from '@/utils/react-native-webview-bridge'
@@ -150,6 +116,41 @@ export default function WebViewTestPage() {
 }
 ```
 </details>
+
+
+
+## RN의 콜백 메세지 받기
+### 초기 세팅
+
+```ts
+import webBridge from '@/utils/react-native-webview-bridge'
+```
+`webBridge`를 `import` 합니다.
+
+```ts
+  useEffect(() => {
+    webBridge.init()
+    return () => {
+      webBridge.unmount()
+    }
+  }, [])
+```
+
+|name|desc|
+|---|---|
+|`init`|RN의 메세지를 받을 수 있도록 이벤트 리스너를 등록|
+|`unmount`|등록한 이벤트 리스너 제거|
+
+### 콜백 함수 정의
+`useRNListBottomSheet`로 리턴된 `open()` 함수의 두 번째 파라미터로 콜백 함수를 정의합니다.
+
+> 정의된 콜백 함수 목록
+
+|name|desc|
+|---|---|
+|`onItemClick(key:string)`|리스트 바텀 시트의 엘리먼트가 클릭되었을 경우 실행. `key`는 `items`의 `key`|
+|`onClose()`|바텀 시트가 닫혔을 경우 실행|
+
 
 
 
